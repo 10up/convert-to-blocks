@@ -5,7 +5,7 @@
  * Description:       Convert classic editor posts to blocks on the fly.
  * Version:           1.3.4
  * Requires at least: 6.6
- * Requires PHP:      8.0
+ * Requires PHP:      8.2
  * Author:            10up
  * Author URI:        https://10up.com
  * License:           GPL-2.0-or-later
@@ -53,7 +53,7 @@ function convert_to_blocks_get_setting( $name ) {
  * @return string Minimum version required.
  */
 function convert_to_blocks_minimum_php_requirement() {
-	return '8.0';
+	return '8.2';
 }
 
 /**
