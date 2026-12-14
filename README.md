@@ -18,10 +18,6 @@ The `wp convert-to-blocks start` [WP-CLI command](https://github.com/10up/conver
 
 ![Demo of WP-CLI command](.wordpress-org/screenshot-1.gif "Example of a convert-to-blocks WP-CLI command bulk migration")
 
-## Requirements
-
-- Inner Blocks Transforms is only supported with the Gutenberg Plugin 10.9.0+
-
 ## Installation
 
 1. Clone the repository into your `/plugins` directory.
@@ -94,7 +90,7 @@ By default it will not.
 
 ### Will Convert to Blocks Handle Nested Blocks?
 
-Nested / Inner Block support does not work with Gutenberg bundled with WordPress Core <=5.7.2. This feature needs the Gutenberg Plugin >=10.9.0.
+Yes. Classic blocks nested inside other blocks, such as Columns or Group, are converted too.
 
 ### Where do I report security bugs found in this plugin?
 
