@@ -1,40 +1,24 @@
-node_modules
-bower_components
-release
-vendor
-.idea
-*.log
+# Dependencies
+/node_modules/
+/vendor/
 
-dist
-build
+# Build output
+/build/
 
-# Editors
-*.esproj
-*.tmproj
-*.tmproject
-tmtags
-.*.sw[a-z]
-*.un~
-Session.vim
-*.swp
+# Release packages
+/release/
+/convert-to-blocks.zip
 
-# Mac OSX
-.DS_Store
-._*
-.Spotlight-V100
-.Trashes
+# Test output
+/artifacts/
+/tests/_output/*
+!/tests/_output/.gitkeep
+.phpunit.result.cache
 
-# Windows
-Thumbs.db
-Desktop.ini
-
+# Local overrides
+.wp-env.override.json
+.wp-env.test.override.json
 config.local.php
 
-/tests/_output/*
-/tests/.phpunit.result.cache
-!/tests/_output/.gitkeep
-
-# Tests
-/artifacts
-/release
-.wp-env.test.override.json
+# OS files
+.DS_Store
