@@ -22,6 +22,8 @@ class Assets {
 
 	/**
 	 * Registers the plugin scripts and styles.
+	 *
+	 * @return void
 	 */
 	public function register() {
 		wp_register_script(
@@ -46,6 +48,8 @@ class Assets {
 
 	/**
 	 * Enqueues the plugin scripts and styles.
+	 *
+	 * @return void
 	 */
 	public function do_assets() {
 		wp_enqueue_script( 'convert_to_blocks_editor' );
@@ -69,6 +73,8 @@ class Assets {
 	 * unit testing.
 	 *
 	 * Props: wp-includes/script-loader.php
+	 *
+	 * @return bool
 	 */
 	public function is_block_editor() {
 		global $current_screen;

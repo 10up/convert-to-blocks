@@ -20,6 +20,8 @@ parameters:
 		tmpDir: tests/_output/phpstan
 		bootstrapFiles:
 				- convert-to-blocks.php
+				# Block Catalog's taxonomy constant, read by the WP-CLI migration's --catalog option.
+				- tests/phpstan/block-catalog.php
 		paths:
 				- convert-to-blocks.php
 				- config.php

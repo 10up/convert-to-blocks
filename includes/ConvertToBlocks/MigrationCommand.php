@@ -38,8 +38,9 @@ class MigrationCommand extends \WP_CLI_Command {
 	 * [--reset]
 	 * : Stops any currently running migration and resets the migration state.
 	 *
-	 * @param array $args The command args.
-	 * @param array $opts The command opts.
+	 * @param string[]             $args The command args.
+	 * @param array<string, mixed> $opts The command opts.
+	 * @return void
 	 */
 	public function start( $args = array(), $opts = array() ) {
 		$agent = new MigrationAgent();
@@ -73,7 +74,7 @@ class MigrationCommand extends \WP_CLI_Command {
 			\WP_CLI::error( 'No posts to migrate.' );
 		}
 
-		$status = $agent->get_status( $opts );
+		$status = $agent->get_status();
 
 		if ( ! $status['running'] ) {
 			\WP_CLI::error( 'Failed to start migration.' );
@@ -147,8 +148,9 @@ class MigrationCommand extends \WP_CLI_Command {
 	/**
 	 * Stops the currently running migration if active.
 	 *
-	 * @param array $args The command args.
-	 * @param array $opts The command opts.
+	 * @param string[]             $args The command args.
+	 * @param array<string, mixed> $opts The command opts.
+	 * @return void
 	 */
 	public function stop( $args = array(), $opts = array() ) {
 		$agent = new MigrationAgent();
@@ -158,7 +160,7 @@ class MigrationCommand extends \WP_CLI_Command {
 			return;
 		}
 
-		$agent->stop( $opts );
+		$agent->stop();
 
 		\WP_CLI::success( 'Migration stopped successfully' );
 	}
@@ -166,12 +168,13 @@ class MigrationCommand extends \WP_CLI_Command {
 	/**
 	 * Prints the status of the currently running migration.
 	 *
-	 * @param array $args The command args.
-	 * @param array $opts The command opts.
+	 * @param string[]             $args The command args.
+	 * @param array<string, mixed> $opts The command opts.
+	 * @return void
 	 */
 	public function status( $args = array(), $opts = array() ) {
 		$agent  = new MigrationAgent();
-		$status = $agent->get_status( $opts );
+		$status = $agent->get_status();
 
 		if ( ! $status['running'] ) {
 			\WP_CLI::log( 'No migrations are currently running.' );

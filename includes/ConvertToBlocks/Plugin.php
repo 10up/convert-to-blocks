@@ -59,13 +59,6 @@ class Plugin {
 	public $rest_support;
 
 	/**
-	 * Admin Menu Support
-	 *
-	 * @var MenuSupport
-	 */
-	public $menu_support;
-
-	/**
 	 * Classic Editor Support
 	 *
 	 * @var ClassicEditorSupport
@@ -75,6 +68,8 @@ class Plugin {
 	/**
 	 * Starts the plugin by subscribing to the WordPress lifecycle
 	 * hooks. Sets up the WP CLI commands if running in CLI mode.
+	 *
+	 * @return void
 	 */
 	public function enable() {
 		add_action( 'init', array( $this, 'init' ), 11 );
@@ -94,6 +89,8 @@ class Plugin {
 
 	/**
 	 * Initializes the Plugin modules
+	 *
+	 * @return void
 	 */
 	public function init() {
 		$this->init_locale();
@@ -108,6 +105,8 @@ class Plugin {
 
 	/**
 	 * Initializes the Plugin admin modules
+	 *
+	 * @return void
 	 */
 	public function init_admin() {
 		$this->register_objects(
@@ -124,6 +123,8 @@ class Plugin {
 
 	/**
 	 * Initializes the Plugin WP CLI commands
+	 *
+	 * @return void
 	 */
 	public function init_commands() {
 		\WP_CLI::add_command( 'convert-to-blocks', '\ConvertToBlocks\MigrationCommand' );
@@ -134,7 +135,8 @@ class Plugin {
 	/**
 	 * Helper method to register array of objects
 	 *
-	 * @param array $objects Plugin module objects.
+	 * @param object[] $objects Plugin module objects.
+	 * @return void
 	 */
 	public function register_objects( $objects ) {
 		foreach ( $objects as $module ) {
@@ -146,6 +148,7 @@ class Plugin {
 	 * Helper method to register single object
 	 *
 	 * @param mixed $module Plugin module object.
+	 * @return void
 	 */
 	public function register( $module ) {
 		if ( $module->can_register() ) {
@@ -168,6 +171,8 @@ class Plugin {
 
 	/**
 	 * Initializes Plugin Local
+	 *
+	 * @return void
 	 */
 	public function init_locale() {
 		$locale = apply_filters( 'plugin_locale', get_locale(), 'convert-to-blocks' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter.
@@ -216,7 +221,7 @@ class Plugin {
 	/**
 	 * Checks if the specified post supports Convert to Blocks.
 	 *
-	 * @param int|WP_Post $post The post object or id.
+	 * @param int|\WP_Post $post The post object or id.
 	 * @return bool
 	 */
 	public function post_supports_convert_to_blocks( $post ) {
@@ -270,7 +275,7 @@ class Plugin {
 	/**
 	 * Convert to Blocks is enabled on the following post types by default.
 	 *
-	 * @return array
+	 * @return string[]
 	 */
 	public function get_default_post_types() {
 		return apply_filters( 'convert_to_blocks_default_post_types', CONVERT_TO_BLOCKS_DEFAULT_POST_TYPES );
@@ -348,7 +353,7 @@ class Plugin {
 	/**
 	 * Returns the current screen object or false if too early to check.
 	 *
-	 * @return bool
+	 * @return \WP_Screen|null|false
 	 */
 	public function get_current_screen() {
 		if ( function_exists( 'get_current_screen' ) ) {
@@ -359,9 +364,9 @@ class Plugin {
 	}
 
 	/**
-	 * Returns the post id of the current admin post
+	 * Returns the post id of the current admin post, or the queried object on a singular front-end page.
 	 *
-	 * @return int
+	 * @return int|\WP_Post|\WP_Post_Type|\WP_Term|\WP_User|false|null
 	 */
 	public function get_current_post() {
 		if ( is_admin() ) {

@@ -32,6 +32,8 @@ class RevisionSupport {
 
 	/**
 	 * Only register in admin context.
+	 *
+	 * @return bool
 	 */
 	public function can_register() {
 		return is_admin();
@@ -54,7 +56,8 @@ class RevisionSupport {
 	/**
 	 * Ensures that restoring revision from Classic Editor takes user back to CE.
 	 *
-	 * @param array $revision_data The revision data array.
+	 * @param array<string, mixed> $revision_data The revision data array.
+	 * @return array<string, mixed>
 	 */
 	public function update_revision_js( $revision_data ) {
 		if ( $this->container->is_classic_referer() || $this->container->has_classic_param() ) {

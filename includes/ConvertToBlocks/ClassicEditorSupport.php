@@ -25,13 +25,17 @@ class ClassicEditorSupport {
 
 	/**
 	 * Register CE hooks with WordPress
+	 *
+	 * @return void
 	 */
 	public function register() {
-		add_action( 'use_block_editor_for_post', array( $this, 'enable_block_editor' ), 10, 2 );
+		add_filter( 'use_block_editor_for_post', array( $this, 'enable_block_editor' ), 10, 2 );
 	}
 
 	/**
 	 * Only registers on admin context.
+	 *
+	 * @return bool
 	 */
 	public function can_register() {
 		return is_admin();
@@ -40,8 +44,8 @@ class ClassicEditorSupport {
 	/**
 	 * Disables the block editor if classic parameter is specified
 	 *
-	 * @param bool    $enabled The enabled state.
-	 * @param WP_Post $post The current post.
+	 * @param bool     $enabled The enabled state.
+	 * @param \WP_Post $post The current post.
 	 * @return bool
 	 */
 	public function enable_block_editor( $enabled, $post ) {

@@ -40,6 +40,8 @@ class PostTypeColumnSupport {
 
 	/**
 	 * Only register if in an admin context.
+	 *
+	 * @return bool
 	 */
 	public function can_register() {
 		return is_admin();
@@ -48,8 +50,8 @@ class PostTypeColumnSupport {
 	/**
 	 * Adds Editor column and updates display order
 	 *
-	 * @param array $columns List of post columns.
-	 * @return array
+	 * @param array<string, string> $columns List of post columns.
+	 * @return array<string, string>
 	 */
 	public function update_post_columns( $columns ) {
 		$column_label = $this->get_editor_column_label();

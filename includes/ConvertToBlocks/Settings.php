@@ -36,12 +36,14 @@ class Settings {
 	/**
 	 * Post types.
 	 *
-	 * @var array
+	 * @var string[]
 	 */
 	private $post_types = array();
 
 	/**
 	 * Register hooks with WordPress
+	 *
+	 * @return void
 	 */
 	public function register() {
 		// Configure variables and get post types.
@@ -56,6 +58,8 @@ class Settings {
 
 	/**
 	 * Only registers on admin context.
+	 *
+	 * @return bool
 	 */
 	public function can_register() {
 		return is_admin();
@@ -79,7 +83,7 @@ class Settings {
 	/**
 	 * Retrieves all public post types.
 	 *
-	 * @return array
+	 * @return array<string, string>
 	 */
 	public function get_post_types() {
 		$post_types = get_post_types(
@@ -144,8 +148,8 @@ class Settings {
 	public function register_section() {
 		add_settings_section(
 			$this->settings_section,
-			false,
-			false,
+			'',
+			'__return_false',
 			CONVERT_TO_BLOCKS_SLUG
 		);
 	}
@@ -209,9 +213,9 @@ class Settings {
 	/**
 	 * Sanitizes post_types values.
 	 *
-	 * @param array $input Array containing checked values.
+	 * @param string[] $input Array containing checked values.
 	 *
-	 * @return array Sanitized array.
+	 * @return string[] Sanitized array.
 	 */
 	public function sanitize_post_types( $input ) {
 		if ( ! is_array( $input ) ) {
@@ -224,6 +228,8 @@ class Settings {
 	/**
 	 * Adds an admin notice if a filter is active for `post_type_supports_convert_to_blocks` as
 	 * this might overwrite the outcome of the settings stored in DB.
+	 *
+	 * @return void
 	 */
 	public function filter_notice() {
 		if ( ! has_filter( 'post_type_supports_convert_to_blocks' ) ) {
@@ -257,7 +263,7 @@ class Settings {
 	/**
 	 * Adds Settings link to the plugin list.
 	 *
-	 * @param array $links Array of links.
+	 * @param string[] $links Array of links.
 	 * @return mixed
 	 */
 	public function add_settings_link( $links ): mixed {
