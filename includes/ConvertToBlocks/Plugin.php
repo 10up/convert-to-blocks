@@ -342,7 +342,7 @@ class Plugin {
 	 * @return bool
 	 */
 	public function has_classic_param() {
-		$classic = sanitize_text_field( isset( $_GET['classic'] ) ? $_GET['classic'] : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only: picks the editor to show.
+		$classic = sanitize_text_field( isset( $_GET['classic'] ) ? wp_unslash( $_GET['classic'] ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only: picks the editor to show.
 		$classic = filter_var( $classic, FILTER_VALIDATE_BOOLEAN );
 
 		return $classic;
