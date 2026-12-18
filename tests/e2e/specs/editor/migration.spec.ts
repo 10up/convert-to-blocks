@@ -53,12 +53,17 @@ test.describe( 'Bulk migration', () => {
 	} ) => {
 		expect( clientUrl ).toContain( `ctb_client=${ postIds[ 0 ] }` );
 
-		await page.goto( clientUrl );
-
-		// The client saves the first post, then moves on to the second.
-		await expect( page ).toHaveURL(
-			new RegExp( `ctb_client=${ postIds[ 1 ] }` )
+		// The client saves the first post, then moves on to the second. Wait for
+		// that request rather than the address bar: the block editor rewrites the
+		// URL to post.php?post=<id>&action=edit once it loads, dropping ctb_client.
+		const nextPost = page.waitForRequest(
+			( request ) =>
+				request.isNavigationRequest() &&
+				request.url().includes( `ctb_client=${ postIds[ 1 ] }` )
 		);
+
+		await page.goto( clientUrl );
+		await nextPost;
 
 		for ( const id of postIds ) {
 			await expect
