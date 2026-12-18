@@ -39,7 +39,7 @@ class MigrationCommand extends \WP_CLI_Command {
 	 * @param array $args The command args
 	 * @param array $opts The command opts
 	 */
-	public function start( $args = [], $opts = [] ) {
+	public function start( $args = array(), $opts = array() ) {
 		$agent = new MigrationAgent();
 		$delay = 5; // 5 second delay between each tick
 
@@ -79,7 +79,7 @@ class MigrationCommand extends \WP_CLI_Command {
 
 		\WP_CLI::log( 'Migration started...' );
 
-		$options   = [];
+		$options   = array();
 		$options[] = 'Posts Per Page: ' . $opts['per_page'];
 		$options[] = 'Page: ' . ( ! empty( $opts['page'] ) ? $opts['page'] : 1 );
 		$options[] = 'Catalog: ' . ( $opts['catalog'] ? 'true' : 'false' );
@@ -116,7 +116,7 @@ class MigrationCommand extends \WP_CLI_Command {
 
 				while ( $ticks < $required_ticks ) {
 					$progress_bar->tick();
-					$ticks++;
+					++$ticks;
 				}
 
 				$prev_progress = $progress;
@@ -148,7 +148,7 @@ class MigrationCommand extends \WP_CLI_Command {
 	 * @param array $args The command args
 	 * @param array $opts The command opts
 	 */
-	public function stop( $args = [], $opts = [] ) {
+	public function stop( $args = array(), $opts = array() ) {
 		$agent = new MigrationAgent();
 
 		if ( ! $agent->is_running() ) {
@@ -167,7 +167,7 @@ class MigrationCommand extends \WP_CLI_Command {
 	 * @param array $args The command args
 	 * @param array $opts The command opts
 	 */
-	public function status( $args = [], $opts = [] ) {
+	public function status( $args = array(), $opts = array() ) {
 		$agent  = new MigrationAgent();
 		$status = $agent->get_status( $opts );
 
@@ -180,5 +180,4 @@ class MigrationCommand extends \WP_CLI_Command {
 		\WP_CLI::log( $status['progress'] . ' [' . ( $status['cursor'] + 1 ) . '/' . $status['total'] . ']' );
 		\WP_CLI::log( 'Active: ' . $status['active'] );
 	}
-
 }

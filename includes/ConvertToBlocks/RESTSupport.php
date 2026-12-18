@@ -34,22 +34,22 @@ class RESTSupport {
 	public function register() {
 		add_action(
 			'after_setup_theme',
-			[ $this, 'register_with_post_types' ]
+			array( $this, 'register_with_post_types' )
 		);
 
 		add_action(
 			'save_post',
-			[ $this, 'update_post_editor' ]
+			array( $this, 'update_post_editor' )
 		);
 
 		add_action(
 			'plugins_loaded',
-			[ $this, 'on_plugins_loaded' ]
+			array( $this, 'on_plugins_loaded' )
 		);
 
 		add_filter(
 			'ep_skip_query_integration',
-			[ $this, 'skip_ep_integration_if' ],
+			array( $this, 'skip_ep_integration_if' ),
 			1000,
 			2
 		);
@@ -70,7 +70,7 @@ class RESTSupport {
 
 		foreach ( $post_types as $post_type ) {
 			if ( $this->container->post_type_supports_convert_to_blocks( $post_type ) ) {
-				add_action( 'rest_prepare_' . $post_type, [ $this, 'update_response' ], 10, 3 );
+				add_action( 'rest_prepare_' . $post_type, array( $this, 'update_response' ), 10, 3 );
 			}
 		}
 	}
@@ -107,7 +107,7 @@ class RESTSupport {
 	 * @return array supported post types.
 	 */
 	public function get_allowed_post_types() {
-		return [ 'post' ];
+		return array( 'post' );
 	}
 
 	/**
@@ -129,7 +129,7 @@ class RESTSupport {
 			return;
 		}
 
-		remove_action( 'save_post', [ $this, 'update_post_editor' ] );
+		remove_action( 'save_post', array( $this, 'update_post_editor' ) );
 
 		if ( $this->is_rest() ) {
 			update_post_meta( $post_id, 'block_editor', true );
@@ -176,7 +176,7 @@ class RESTSupport {
 	public function on_plugins_loaded() {
 		add_filter(
 			'register_post_type_args',
-			[ $this, 'update_rest_support' ],
+			array( $this, 'update_rest_support' ),
 			10,
 			2
 		);

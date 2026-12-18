@@ -14,7 +14,7 @@ class ConvertToBlocksEditorSupport {
 	 * @return {ConvertToBlocksEditorSupport} The shared instance.
 	 */
 	static getInstance() {
-		if (!this.instance) {
+		if ( ! this.instance ) {
 			this.instance = new ConvertToBlocksEditorSupport();
 		}
 
@@ -27,7 +27,7 @@ class ConvertToBlocksEditorSupport {
 	enable() {
 		document.addEventListener(
 			'DOMContentLoaded',
-			this.didBlockEditorLoad.bind(this)
+			this.didBlockEditorLoad.bind( this )
 		);
 	}
 
@@ -38,55 +38,55 @@ class ConvertToBlocksEditorSupport {
 		const { registerPlugin } = window.wp.plugins;
 		const transformer = new ClassicBlockTransformer();
 
-		if (!registerPlugin) {
+		if ( ! registerPlugin ) {
 			return;
 		}
 
-		registerPlugin('convert-to-blocks', {
+		registerPlugin( 'convert-to-blocks', {
 			render: () => {
 				// Don't render more than once, to avoid triggering multiple migrations
-				if (loaded) {
+				if ( loaded ) {
 					return null;
 				}
 
 				loaded = true;
 
 				// This delay allows Gutenberg to initialize legacy content into freeform blocks
-				setTimeout(() => {
+				setTimeout( () => {
 					// execute() converts the blocks, so it must run before the early return.
 					// eslint-disable-next-line @wordpress/no-unused-vars-before-return
 					const result = transformer.execute();
 					const config = window.convert_to_blocks_agent || false;
 
 					// if no migration config, then ignore this request
-					if (!config) {
+					if ( ! config ) {
 						return null;
 					}
 
-					const client = new MigrationClient(config);
+					const client = new MigrationClient( config );
 
 					// if no blocks transformed, then we can jump to the next post
-					if (!result) {
+					if ( ! result ) {
 						client.next();
 						return null;
 					}
 
 					const saveDelay = config?.agent?.save_delay || 0;
 
-					if (saveDelay > 0) {
-						setTimeout(() => {
+					if ( saveDelay > 0 ) {
+						setTimeout( () => {
 							client.save();
-						}, saveDelay);
+						}, saveDelay );
 					} else {
 						client.save();
 					}
 
 					return null;
-				}, 500);
+				}, 500 );
 
 				return null;
 			},
-		});
+		} );
 	}
 }
 

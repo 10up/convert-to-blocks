@@ -32,9 +32,9 @@ class PostTypeColumnSupport {
 			if ( ! $this->container->post_type_supports_convert_to_blocks( $post_type ) ) {
 				continue;
 			}
-			add_filter( "manage_{$post_type}_posts_columns", [ $this, 'update_post_columns' ], 10000 );
-			add_action( "manage_{$post_type}_pages_custom_column", [ $this, 'update_post_column_value' ], 10, 2 );
-			add_action( "manage_{$post_type}_posts_custom_column", [ $this, 'update_post_column_value' ], 10, 2 );
+			add_filter( "manage_{$post_type}_posts_columns", array( $this, 'update_post_columns' ), 10000 );
+			add_action( "manage_{$post_type}_pages_custom_column", array( $this, 'update_post_column_value' ), 10, 2 );
+			add_action( "manage_{$post_type}_posts_custom_column", array( $this, 'update_post_column_value' ), 10, 2 );
 		}
 	}
 
@@ -56,14 +56,14 @@ class PostTypeColumnSupport {
 
 		$columns['editor'] = $column_label;
 
-		$ranks = [
+		$ranks = array(
 			'cb'        => 1,
 			'title'     => 2,
 			'editor'    => 3,
 			'coauthors' => 4,
-		];
+		);
 
-		$sorter = function( $a, $b ) use ( $ranks ) {
+		$sorter = function ( $a, $b ) use ( $ranks ) {
 			$a_rank = ! empty( $ranks[ $a ] ) ? $ranks[ $a ] : 1000;
 			$b_rank = ! empty( $ranks[ $b ] ) ? $ranks[ $b ] : 1000;
 
@@ -160,5 +160,4 @@ class PostTypeColumnSupport {
 	public function is_block_editor_post( $post_id ) {
 		return $this->container->is_block_editor_post( $post_id );
 	}
-
 }

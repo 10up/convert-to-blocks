@@ -26,18 +26,18 @@ class MigrationAgent {
 
 		$posts_to_update = get_option( 'ctb_posts_to_update' );
 		$cursor          = get_option( 'ctb_cursor' );
-		$posts_to_update = is_array( $posts_to_update ) ? $posts_to_update : [];
+		$posts_to_update = is_array( $posts_to_update ) ? $posts_to_update : array();
 		$post_id         = $posts_to_update[ $cursor ] ?? 0;
 
 		wp_localize_script(
 			'convert_to_blocks_editor',
 			'convert_to_blocks_agent',
-			[
-				'agent' => [
+			array(
+				'agent' => array(
 					'next'       => $this->next(),
 					'save_delay' => apply_filters( 'convert_to_blocks_save_delay', 0, $post_id ),
-				],
-			]
+				),
+			)
 		);
 	}
 
@@ -56,7 +56,7 @@ class MigrationAgent {
 	 * @param array $opts Optional opts.
 	 * @return bool
 	 */
-	public function start( $opts = [] ) {
+	public function start( $opts = array() ) {
 		$posts_to_update = $this->get_posts_to_update( $opts );
 
 		if ( empty( $posts_to_update ) ) {
@@ -75,7 +75,7 @@ class MigrationAgent {
 	 */
 	public function stop() {
 		update_option( 'ctb_running', 0 );
-		update_option( 'ctb_posts_to_update', [] );
+		update_option( 'ctb_posts_to_update', array() );
 		update_option( 'ctb_cursor', -1 );
 	}
 
@@ -89,7 +89,7 @@ class MigrationAgent {
 		$posts_to_update = get_option( 'ctb_posts_to_update' );
 
 		if ( empty( $posts_to_update ) ) {
-			$posts_to_update = [];
+			$posts_to_update = array();
 		}
 
 		$total  = count( $posts_to_update );
@@ -101,13 +101,13 @@ class MigrationAgent {
 			$progress = 0;
 		}
 
-		return [
+		return array(
 			'running'  => $running,
 			'cursor'   => $cursor,
 			'total'    => $total,
 			'progress' => $progress,
 			'active'   => $this->get_client_link( $posts_to_update[ $cursor ] ?? 0 ),
-		];
+		);
 	}
 
 	/**
@@ -154,11 +154,11 @@ class MigrationAgent {
 
 		$edit_post_link = admin_url( 'post.php' );
 
-		$args = [
+		$args = array(
 			'post'       => $post_id,
 			'action'     => 'edit',
 			'ctb_client' => $post_id,
-		];
+		);
 
 		return add_query_arg( $args, $edit_post_link );
 	}
@@ -169,38 +169,38 @@ class MigrationAgent {
 	 * @param array $opts Optional opts
 	 * @return array
 	 */
-	public function get_posts_to_update( $opts = [] ) {
+	public function get_posts_to_update( $opts = array() ) {
 		if ( ! empty( $opts['post_type'] ) ) {
 			$post_type = explode( ',', $opts['post_type'] );
 			$post_type = array_filter( $post_type );
 
 			if ( empty( $post_type ) ) {
-				$post_type = [ 'post', 'page' ];
+				$post_type = array( 'post', 'page' );
 			}
 		} else {
-			$post_type = [ 'post', 'page' ];
+			$post_type = array( 'post', 'page' );
 		}
 
 		$posts_per_page = $opts['per_page'] ?? -1;
 		$page           = $opts['page'] ?? 1;
 
-		$query_params = [
+		$query_params = array(
 			'post_type'           => $post_type,
 			'post_status'         => 'publish',
 			'fields'              => 'ids',
 			'posts_per_page'      => $posts_per_page,
 			'paged'               => $page,
 			'ignore_sticky_posts' => true,
-		];
+		);
 
 		if ( ! empty( $opts['catalog'] ) ) {
-			$query_params['tax_query'] = [
-				[
+			$query_params['tax_query'] = array(
+				array(
 					'taxonomy' => BLOCK_CATALOG_TAXONOMY,
 					'field'    => 'slug',
-					'terms'    => [ 'core-classic' ],
-				],
-			];
+					'terms'    => array( 'core-classic' ),
+				),
+			);
 		}
 
 		/**
@@ -252,5 +252,4 @@ class MigrationAgent {
 
 		return ! empty( $ctb_client );
 	}
-
 }

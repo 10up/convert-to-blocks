@@ -77,9 +77,9 @@ class Plugin {
 	 * hooks. Sets up the WP CLI commands if running in CLI mode.
 	 */
 	public function enable() {
-		add_action( 'init', [ $this, 'init' ], 11 );
+		add_action( 'init', array( $this, 'init' ), 11 );
 
-		add_action( 'admin_init', [ $this, 'init_admin' ] );
+		add_action( 'admin_init', array( $this, 'init_admin' ) );
 
 		/* Early registration since REST Support needs to alter registered post types */
 		$this->rest_support = new RESTSupport();
@@ -99,10 +99,10 @@ class Plugin {
 		$this->init_locale();
 
 		$this->register_objects(
-			[
+			array(
 				new RESTSupport(),
 				new Settings(),
-			]
+			)
 		);
 	}
 
@@ -111,14 +111,14 @@ class Plugin {
 	 */
 	public function init_admin() {
 		$this->register_objects(
-			[
+			array(
 				new PostTypeColumnSupport(),
 				new ReverseMigrationSupport(),
 				new RevisionSupport(),
 				new ClassicEditorSupport(),
 				new Assets(),
 				new MigrationAgent(),
-			]
+			)
 		);
 	}
 
@@ -149,7 +149,6 @@ class Plugin {
 	 */
 	public function register( $object ) {
 		if ( $object->can_register() ) {
-
 			if ( property_exists( $object, 'container' ) ) {
 				$object->container = $this;
 			}
@@ -431,5 +430,4 @@ class Plugin {
 
 		return $cap;
 	}
-
 }

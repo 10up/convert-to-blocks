@@ -27,7 +27,7 @@ class ClassicEditorSupport {
 	 * Register CE hooks with WordPress
 	 */
 	public function register() {
-		add_action( 'use_block_editor_for_post', [ $this, 'enable_block_editor' ], 10, 2 );
+		add_action( 'use_block_editor_for_post', array( $this, 'enable_block_editor' ), 10, 2 );
 	}
 
 	/**
@@ -55,5 +55,4 @@ class ClassicEditorSupport {
 
 		return $enabled;
 	}
-
 }

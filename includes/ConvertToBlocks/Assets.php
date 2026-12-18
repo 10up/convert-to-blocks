@@ -27,19 +27,19 @@ class Assets {
 		wp_register_script(
 			'convert_to_blocks_editor',
 			plugins_url( 'build/editor.js', CONVERT_TO_BLOCKS_PLUGIN ),
-			[
+			array(
 				'wp-blocks',
 				'wp-element',
 				'wp-data',
 				'lodash',
-			],
+			),
 			CONVERT_TO_BLOCKS_VERSION,
 			true
 		);
 
 		add_action(
 			'enqueue_block_editor_assets',
-			[ $this, 'do_assets' ],
+			array( $this, 'do_assets' ),
 			1000
 		);
 	}
@@ -78,5 +78,4 @@ class Assets {
 			method_exists( $current_screen, 'is_block_editor' ) &&
 			$current_screen->is_block_editor();
 	}
-
 }

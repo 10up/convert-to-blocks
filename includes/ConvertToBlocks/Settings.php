@@ -45,7 +45,7 @@ class Settings {
 	 *
 	 * @var array
 	 */
-	private $post_types = [];
+	private $post_types = array();
 
 	/**
 	 * Register hooks with WordPress
@@ -54,11 +54,11 @@ class Settings {
 		// Configure variables and get post types.
 		$this->init();
 
-		add_action( 'admin_menu', [ $this, 'add_menu' ] );
-		add_action( 'admin_init', [ $this, 'register_section' ], 10 );
-		add_action( 'admin_init', [ $this, 'register_fields' ], 20 );
-		add_action( 'admin_notices', [ $this, 'filter_notice' ], 10 );
-		add_filter( 'plugin_action_links_' . CONVERT_TO_BLOCKS_PLUGIN_BASENAME, [ $this, 'add_settings_link' ] );
+		add_action( 'admin_menu', array( $this, 'add_menu' ) );
+		add_action( 'admin_init', array( $this, 'register_section' ), 10 );
+		add_action( 'admin_init', array( $this, 'register_fields' ), 20 );
+		add_action( 'admin_notices', array( $this, 'filter_notice' ), 10 );
+		add_filter( 'plugin_action_links_' . CONVERT_TO_BLOCKS_PLUGIN_BASENAME, array( $this, 'add_settings_link' ) );
 	}
 
 	/**
@@ -90,7 +90,7 @@ class Settings {
 	 */
 	public function get_post_types() {
 		$post_types = get_post_types(
-			[ 'public' => true ]
+			array( 'public' => true )
 		);
 
 		if ( ! empty( $post_types['attachment'] ) ) {
@@ -111,7 +111,7 @@ class Settings {
 			esc_html__( 'Convert to Blocks', 'convert-to-blocks' ),
 			$this->capability,
 			CONVERT_TO_BLOCKS_SLUG,
-			[ $this, 'settings_page' ]
+			array( $this, 'settings_page' )
 		);
 	}
 
@@ -167,20 +167,20 @@ class Settings {
 		add_settings_field(
 			sprintf( '%s_post_types', CONVERT_TO_BLOCKS_SLUG ),
 			esc_html__( 'Supported Post Types', 'convert-to-blocks' ),
-			[ $this, 'field_post_types' ],
+			array( $this, 'field_post_types' ),
 			CONVERT_TO_BLOCKS_SLUG,
 			$this->settings_section,
-			[
+			array(
 				'label_for' => sprintf( '%s_post_types', CONVERT_TO_BLOCKS_SLUG ),
-			]
+			)
 		);
 
 		register_setting(
 			$this->settings_group,
 			sprintf( '%s_post_types', CONVERT_TO_BLOCKS_SLUG ),
-			[
-				'sanitize_callback' => [ $this, 'sanitize_post_types' ],
-			]
+			array(
+				'sanitize_callback' => array( $this, 'sanitize_post_types' ),
+			)
 		);
 	}
 
@@ -222,7 +222,7 @@ class Settings {
 	 */
 	public function sanitize_post_types( $input ) {
 		if ( ! is_array( $input ) ) {
-			return [];
+			return array();
 		}
 
 		return array_map( 'sanitize_text_field', $input );
@@ -272,20 +272,20 @@ class Settings {
 			return $links;
 		}
 
-		$action_links = [
+		$action_links = array(
 			'settings' => sprintf(
 				'<a href="%s">%s</a>',
 				esc_url(
 					add_query_arg(
-						[
+						array(
 							'page' => CONVERT_TO_BLOCKS_SLUG,
-						],
+						),
 						admin_url( 'options-general.php' )
 					)
 				),
 				esc_html__( 'Settings', 'convert-to-blocks' )
 			),
-		];
+		);
 
 		return array_merge( $action_links, $links );
 	}

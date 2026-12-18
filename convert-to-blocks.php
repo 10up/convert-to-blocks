@@ -70,7 +70,7 @@ function convert_to_blocks_site_meets_php_requirements() {
 if ( ! convert_to_blocks_site_meets_php_requirements() ) {
 	add_action(
 		'admin_notices',
-		function() {
+		function () {
 			?>
 			<div class="notice notice-error">
 				<p>
@@ -109,7 +109,7 @@ if ( file_exists( __DIR__ . '/vendor/autoload.php' ) ) {
 	 * PSR-4-ish autoloading
 	 */
 	spl_autoload_register(
-		function( $class ) {
+		function ( $class ) {
 				// project-specific namespace prefix.
 				$prefix = 'ConvertToBlocks\\';
 
