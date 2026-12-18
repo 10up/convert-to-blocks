@@ -110,4 +110,22 @@ class PostTypeSupportTest extends WP_UnitTestCase {
 		$this->assertFalse( $this->plugin->post_supports_convert_to_blocks( $excluded ) );
 		$this->assertTrue( $this->plugin->post_supports_convert_to_blocks( $included ) );
 	}
+
+	/**
+	 * A WP_Post argument, as the block editor passes it, reaches the filter as its ID.
+	 */
+	public function test_post_filter_receives_the_id_of_a_post_object() {
+		$book = self::factory()->post->create( [ 'post_type' => 'ctb_book' ] );
+
+		add_filter(
+			'post_supports_convert_to_blocks',
+			static function ( $supports, $post_id ) use ( $book ) {
+				return $book === $post_id ? true : $supports;
+			},
+			10,
+			2
+		);
+
+		$this->assertTrue( $this->plugin->post_supports_convert_to_blocks( get_post( $book ) ) );
+	}
 }

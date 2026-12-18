@@ -221,7 +221,7 @@ class Plugin {
 	 */
 	public function post_supports_convert_to_blocks( $post ) {
 		if ( $post instanceof \WP_Post ) {
-			$post_id = $post->post_id;
+			$post_id = $post->ID;
 		} else {
 			$post_id = $post;
 		}
