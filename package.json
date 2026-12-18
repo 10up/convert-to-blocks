@@ -10,17 +10,12 @@
   },
   "license": "GPL-2.0-or-later",
   "scripts": {
-    "start": "composer install && npm install && npm run build",
-    "build": "NODE_ENV=production wp-scripts build",
-    "watch": "NODE_ENV=development wp-scripts start",
-    "build-release": "npm install && composer install --no-dev -o && npm run build",
-    "lint-release": "npm install && composer install && npm run lint",
-    "lint-js": "wp-scripts lint-js ./assets/js",
-    "lint-php": "composer run lint",
-    "format-js": "wp-scripts format ./assets/js",
-    "lint": "npm run lint-js && npm run lint-php",
-    "format": "npm run format-js",
+    "start": "wp-scripts start",
+    "build": "wp-scripts build",
+    "lint:js": "wp-scripts lint-js assets/js tests/e2e",
+    "lint:js:fix": "wp-scripts lint-js assets/js tests/e2e --fix",
     "wp-env": "wp-env",
+    "wp-env:cli": "wp-env run cli --env-cwd=wp-content/plugins/convert-to-blocks",
     "wp-env:test": "wp-env --config=.wp-env.test.json",
     "test:php": "wp-env --config=.wp-env.test.json run cli --env-cwd=wp-content/plugins/convert-to-blocks vendor/bin/phpunit -c phpunit.xml.dist",
     "test:php:multisite": "wp-env --config=.wp-env.test.json run cli --env-cwd=wp-content/plugins/convert-to-blocks env WP_MULTISITE=1 vendor/bin/phpunit -c phpunit.xml.dist",
@@ -35,8 +30,7 @@
     "@playwright/test": "1.65.1",
     "@wordpress/e2e-test-utils-playwright": "3.3.0",
     "@wordpress/env": "12.2.0",
-    "@wordpress/scripts": "37.2.0",
-    "prettier": "^3.2.5"
+    "@wordpress/scripts": "38.0.1"
   },
   "engines": {
     "node": ">=26"
