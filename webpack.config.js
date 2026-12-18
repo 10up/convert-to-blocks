@@ -1,12 +1,10 @@
-const defaultConfig = require('@wordpress/scripts/config/webpack.config');
+const defaultConfig = require( '@wordpress/scripts/config/webpack.config' );
+const path = require( 'path' );
 
+// The plugin loads build/editor.js (includes/ConvertToBlocks/Assets.php).
 module.exports = {
 	...defaultConfig,
 	entry: {
-		...defaultConfig.entry,
-		editor: './assets/js/editor/editor.js',
-	},
-	module: {
-		...defaultConfig.module,
+		editor: path.resolve( process.cwd(), 'assets/js/editor', 'editor.js' ),
 	},
 };
