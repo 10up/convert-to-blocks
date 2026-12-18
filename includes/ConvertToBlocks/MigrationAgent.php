@@ -14,6 +14,8 @@ class MigrationAgent {
 
 	/**
 	 * Registers the MigrationAgent with WordPress if required.
+	 *
+	 * @return void
 	 */
 	public function register() {
 		if ( ! $this->has_ctb_client_param() ) {
@@ -26,18 +28,18 @@ class MigrationAgent {
 
 		$posts_to_update = get_option( 'ctb_posts_to_update' );
 		$cursor          = get_option( 'ctb_cursor' );
-		$posts_to_update = is_array( $posts_to_update ) ? $posts_to_update : [];
+		$posts_to_update = is_array( $posts_to_update ) ? $posts_to_update : array();
 		$post_id         = $posts_to_update[ $cursor ] ?? 0;
 
 		wp_localize_script(
 			'convert_to_blocks_editor',
 			'convert_to_blocks_agent',
-			[
-				'agent' => [
+			array(
+				'agent' => array(
 					'next'       => $this->next(),
 					'save_delay' => apply_filters( 'convert_to_blocks_save_delay', 0, $post_id ),
-				],
-			]
+				),
+			)
 		);
 	}
 
@@ -53,10 +55,10 @@ class MigrationAgent {
 	/**
 	 * Starts the batch conversion
 	 *
-	 * @param array $opts Optional opts.
-	 * @return bool
+	 * @param array<string, mixed> $opts Optional opts.
+	 * @return string|false The migration client URL, or false when no posts need migrating.
 	 */
-	public function start( $opts = [] ) {
+	public function start( $opts = array() ) {
 		$posts_to_update = $this->get_posts_to_update( $opts );
 
 		if ( empty( $posts_to_update ) ) {
@@ -72,24 +74,26 @@ class MigrationAgent {
 
 	/**
 	 * Stops the batch conversion if running and resets the previous session.
+	 *
+	 * @return void
 	 */
 	public function stop() {
 		update_option( 'ctb_running', 0 );
-		update_option( 'ctb_posts_to_update', [] );
+		update_option( 'ctb_posts_to_update', array() );
 		update_option( 'ctb_cursor', -1 );
 	}
 
 	/**
 	 * Returns the current status of the batch conversion.
 	 *
-	 * @return array
+	 * @return array<string, mixed>
 	 */
 	public function get_status() {
 		$running         = get_option( 'ctb_running' );
 		$posts_to_update = get_option( 'ctb_posts_to_update' );
 
 		if ( empty( $posts_to_update ) ) {
-			$posts_to_update = [];
+			$posts_to_update = array();
 		}
 
 		$total  = count( $posts_to_update );
@@ -101,13 +105,13 @@ class MigrationAgent {
 			$progress = 0;
 		}
 
-		return [
+		return array(
 			'running'  => $running,
 			'cursor'   => $cursor,
 			'total'    => $total,
 			'progress' => $progress,
 			'active'   => $this->get_client_link( $posts_to_update[ $cursor ] ?? 0 ),
-		];
+		);
 	}
 
 	/**
@@ -122,6 +126,8 @@ class MigrationAgent {
 
 	/**
 	 * Updates the progress cursor to jump to the next post in the queue.
+	 *
+	 * @return string|false
 	 */
 	public function next() {
 		$posts_to_update = get_option( 'ctb_posts_to_update' );
@@ -154,11 +160,11 @@ class MigrationAgent {
 
 		$edit_post_link = admin_url( 'post.php' );
 
-		$args = [
+		$args = array(
 			'post'       => $post_id,
 			'action'     => 'edit',
 			'ctb_client' => $post_id,
-		];
+		);
 
 		return add_query_arg( $args, $edit_post_link );
 	}
@@ -166,41 +172,41 @@ class MigrationAgent {
 	/**
 	 * Returns the list of post ids that need to be migrated.
 	 *
-	 * @param array $opts Optional opts
-	 * @return array
+	 * @param array<string, mixed> $opts Optional opts.
+	 * @return int[]
 	 */
-	public function get_posts_to_update( $opts = [] ) {
+	public function get_posts_to_update( $opts = array() ) {
 		if ( ! empty( $opts['post_type'] ) ) {
 			$post_type = explode( ',', $opts['post_type'] );
 			$post_type = array_filter( $post_type );
 
 			if ( empty( $post_type ) ) {
-				$post_type = [ 'post', 'page' ];
+				$post_type = array( 'post', 'page' );
 			}
 		} else {
-			$post_type = [ 'post', 'page' ];
+			$post_type = array( 'post', 'page' );
 		}
 
 		$posts_per_page = $opts['per_page'] ?? -1;
 		$page           = $opts['page'] ?? 1;
 
-		$query_params = [
+		$query_params = array(
 			'post_type'           => $post_type,
 			'post_status'         => 'publish',
 			'fields'              => 'ids',
 			'posts_per_page'      => $posts_per_page,
 			'paged'               => $page,
 			'ignore_sticky_posts' => true,
-		];
+		);
 
 		if ( ! empty( $opts['catalog'] ) ) {
-			$query_params['tax_query'] = [
-				[
+			$query_params['tax_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- The opt-in --catalog filter of the WP-CLI migration, which needs Block Catalog's term.
+				array(
 					'taxonomy' => BLOCK_CATALOG_TAXONOMY,
 					'field'    => 'slug',
-					'terms'    => [ 'core-classic' ],
-				],
-			];
+					'terms'    => array( 'core-classic' ),
+				),
+			);
 		}
 
 		/**
@@ -210,11 +216,11 @@ class MigrationAgent {
 		 *
 		 * @hook convert_to_blocks_update_posts_query_params
 		 *
-		 * @param {array} $query_params Array of query parameters.
-		 * @param {array} $post_type    Array with the post types.
-		 * @param {array} $opts         Optional opts.
+		 * @param array<string, mixed> $query_params Array of query parameters.
+		 * @param string[]             $post_type    Array with the post types.
+		 * @param array<string, mixed> $opts         Optional opts.
 		 *
-		 * @return {array} Array of request arguments.
+		 * @return array<string, mixed> Array of request arguments.
 		 */
 		$query_params = apply_filters( 'convert_to_blocks_update_posts_query_params', $query_params, $post_type, $opts );
 
@@ -229,7 +235,7 @@ class MigrationAgent {
 		$query = new \WP_Query( $query_params );
 		$posts = $query->posts;
 
-		if ( ! empty( $posts ) && defined( '\WP_CLI' ) && \WP_CLI ) {
+		if ( ! empty( $posts ) && defined( 'WP_CLI' ) && \WP_CLI ) {
 			$posts_per_page = $posts_per_page > 0 ? $posts_per_page : $query->found_posts;
 			$pages          = ceil( $query->found_posts / $posts_per_page );
 			\WP_CLI::line( sprintf( 'Pagination: %d/%d of %d', $page, $pages, $query->found_posts ) );
@@ -252,5 +258,4 @@ class MigrationAgent {
 
 		return ! empty( $ctb_client );
 	}
-
 }

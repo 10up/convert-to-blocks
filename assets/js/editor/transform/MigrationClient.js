@@ -9,7 +9,7 @@ class MigrationClient {
 	 *
 	 * @param {Object} config The convert to blocks config
 	 */
-	constructor(config) {
+	constructor( config ) {
 		this.config = config;
 		this.saved = false;
 		this.didNext = false;
@@ -20,16 +20,16 @@ class MigrationClient {
 	 */
 	save() {
 		// don't rerun after save
-		if (this.saved) {
+		if ( this.saved ) {
 			return;
 		}
 
 		this.saved = true;
 
 		const { dispatch, subscribe } = wp.data;
-		const editor = dispatch('core/editor');
+		const editor = dispatch( 'core/editor' );
 
-		subscribe(this.didSave.bind(this));
+		subscribe( this.didSave.bind( this ) );
 		editor.savePost();
 	}
 
@@ -38,14 +38,14 @@ class MigrationClient {
 	 */
 	didSave() {
 		const { select } = wp.data;
-		const isSavingPost = select('core/editor').isSavingPost();
-		const isAutosavingPost = select('core/editor').isAutosavingPost();
+		const isSavingPost = select( 'core/editor' ).isSavingPost();
+		const isAutosavingPost = select( 'core/editor' ).isAutosavingPost();
 
-		if (isAutosavingPost && !isSavingPost) {
+		if ( isAutosavingPost && ! isSavingPost ) {
 			return;
 		}
 
-		if (this.hasNext()) {
+		if ( this.hasNext() ) {
 			this.next();
 		}
 	}
@@ -56,11 +56,11 @@ class MigrationClient {
 	 * @return {boolean} True or false if next is present.
 	 */
 	hasNext() {
-		if (this.didNext) {
+		if ( this.didNext ) {
 			return false;
 		}
 
-		if (!this.hasNextConfig()) {
+		if ( ! this.hasNextConfig() ) {
 			return false;
 		}
 
@@ -71,7 +71,7 @@ class MigrationClient {
 	 * Navigates to the next post to migrate.
 	 */
 	next() {
-		if (!this.hasNextConfig()) {
+		if ( ! this.hasNextConfig() ) {
 			return;
 		}
 
@@ -85,15 +85,15 @@ class MigrationClient {
 	 * @return {boolean} True or false if next config is present
 	 */
 	hasNextConfig() {
-		if (!this.config) {
+		if ( ! this.config ) {
 			return false;
 		}
 
-		if (!this.config.agent) {
+		if ( ! this.config.agent ) {
 			return false;
 		}
 
-		if (!this.config.agent.next) {
+		if ( ! this.config.agent.next ) {
 			return false;
 		}
 

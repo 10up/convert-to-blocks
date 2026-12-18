@@ -26,12 +26,14 @@ class RevisionSupport {
 	 * @return void
 	 */
 	public function register() {
-		add_action( 'wp_redirect', [ $this, 'update_redirect' ], 10, 2 );
-		add_filter( 'wp_prepare_revision_for_js', [ $this, 'update_revision_js' ], 10, 3 );
+		add_filter( 'wp_redirect', array( $this, 'update_redirect' ) );
+		add_filter( 'wp_prepare_revision_for_js', array( $this, 'update_revision_js' ) );
 	}
 
 	/**
 	 * Only register in admin context.
+	 *
+	 * @return bool
 	 */
 	public function can_register() {
 		return is_admin();
@@ -40,13 +42,12 @@ class RevisionSupport {
 	/**
 	 * If referer was from classic editor or on CE forward back to classic editor.
 	 *
-	 * @param string $location The redirect location
-	 * @param string $status The redirect status code
+	 * @param string $location The redirect location.
 	 * @return string
 	 */
-	public function update_redirect( $location, $status ) {
+	public function update_redirect( $location ) {
 		if ( $this->container->is_classic_referer() || $this->container->has_classic_param() ) {
-			$location = add_query_arg( [ 'classic' => 1 ], $location );
+			$location = add_query_arg( array( 'classic' => 1 ), $location );
 		}
 
 		return $location;
@@ -55,16 +56,14 @@ class RevisionSupport {
 	/**
 	 * Ensures that restoring revision from Classic Editor takes user back to CE.
 	 *
-	 * @param array   $revision_data The revision data array
-	 * @param array   $revision The revision meta
-	 * @param WP_Post $post The revision post object
+	 * @param array<string, mixed> $revision_data The revision data array.
+	 * @return array<string, mixed>
 	 */
-	public function update_revision_js( $revision_data, $revision, $post ) {
+	public function update_revision_js( $revision_data ) {
 		if ( $this->container->is_classic_referer() || $this->container->has_classic_param() ) {
-			$revision_data['restoreUrl'] = add_query_arg( [ 'classic' => 1 ], $revision_data['restoreUrl'] );
+			$revision_data['restoreUrl'] = add_query_arg( array( 'classic' => 1 ), $revision_data['restoreUrl'] );
 		}
 
 		return $revision_data;
 	}
-
 }

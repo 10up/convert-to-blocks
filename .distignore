@@ -3,16 +3,12 @@
 /.github
 /.wordpress-org
 /artifacts
-/assets
-/bin
-/config
 /node_modules
 /release
 /tests
 
 # Files
 .*
-babel.config.js
 CHANGELOG.md
 CODE_OF_CONDUCT.md
 composer.json
@@ -23,7 +19,13 @@ eslint.config.mjs
 LICENSE.md
 package-lock.json
 package.json
-phpcs.xml
-phpunit.xml
-portkey.json
+phpcs.xml.dist
+phpstan.neon.dist
+phpunit.xml.dist
 README.md
+webpack.config.js
+
+# Plugin-specific: the JS sources (build/ ships), and Composer's vendor/,
+# which holds only dev tools (the plugin falls back to its own autoloader).
+/assets
+/vendor

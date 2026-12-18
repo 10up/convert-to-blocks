@@ -29,7 +29,7 @@ class ReverseMigrationSupport {
 	 * @return void
 	 */
 	public function register() {
-		add_action( 'admin_notices', [ $this, 'render_reverse_migration_notice_if' ] );
+		add_action( 'admin_notices', array( $this, 'render_reverse_migration_notice_if' ) );
 	}
 
 	/**
@@ -92,10 +92,9 @@ class ReverseMigrationSupport {
 			<p>
 				<?php echo esc_html( $line1 ); ?>
 				<br>
-				<?php echo wp_kses( $line2, [ 'a' => [ 'href' => true ] ] ); ?>
+				<?php echo wp_kses( $line2, array( 'a' => array( 'href' => true ) ) ); ?>
 			</p>
 		</div>
 		<?php
 	}
-
 }

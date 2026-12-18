@@ -59,13 +59,6 @@ class Plugin {
 	public $rest_support;
 
 	/**
-	 * Admin Menu Support
-	 *
-	 * @var MenuSupport
-	 */
-	public $menu_support;
-
-	/**
 	 * Classic Editor Support
 	 *
 	 * @var ClassicEditorSupport
@@ -75,11 +68,13 @@ class Plugin {
 	/**
 	 * Starts the plugin by subscribing to the WordPress lifecycle
 	 * hooks. Sets up the WP CLI commands if running in CLI mode.
+	 *
+	 * @return void
 	 */
 	public function enable() {
-		add_action( 'init', [ $this, 'init' ], 11 );
+		add_action( 'init', array( $this, 'init' ), 11 );
 
-		add_action( 'admin_init', [ $this, 'init_admin' ] );
+		add_action( 'admin_init', array( $this, 'init_admin' ) );
 
 		/* Early registration since REST Support needs to alter registered post types */
 		$this->rest_support = new RESTSupport();
@@ -94,36 +89,42 @@ class Plugin {
 
 	/**
 	 * Initializes the Plugin modules
+	 *
+	 * @return void
 	 */
 	public function init() {
 		$this->init_locale();
 
 		$this->register_objects(
-			[
+			array(
 				new RESTSupport(),
 				new Settings(),
-			]
+			)
 		);
 	}
 
 	/**
 	 * Initializes the Plugin admin modules
+	 *
+	 * @return void
 	 */
 	public function init_admin() {
 		$this->register_objects(
-			[
+			array(
 				new PostTypeColumnSupport(),
 				new ReverseMigrationSupport(),
 				new RevisionSupport(),
 				new ClassicEditorSupport(),
 				new Assets(),
 				new MigrationAgent(),
-			]
+			)
 		);
 	}
 
 	/**
 	 * Initializes the Plugin WP CLI commands
+	 *
+	 * @return void
 	 */
 	public function init_commands() {
 		\WP_CLI::add_command( 'convert-to-blocks', '\ConvertToBlocks\MigrationCommand' );
@@ -134,27 +135,28 @@ class Plugin {
 	/**
 	 * Helper method to register array of objects
 	 *
-	 * @param array $objects Plugin module objects
+	 * @param object[] $objects Plugin module objects.
+	 * @return void
 	 */
 	public function register_objects( $objects ) {
-		foreach ( $objects as $object ) {
-			$this->register( $object );
+		foreach ( $objects as $module ) {
+			$this->register( $module );
 		}
 	}
 
 	/**
 	 * Helper method to register single object
 	 *
-	 * @param mixed $object Plugin module object
+	 * @param mixed $module Plugin module object.
+	 * @return void
 	 */
-	public function register( $object ) {
-		if ( $object->can_register() ) {
-
-			if ( property_exists( $object, 'container' ) ) {
-				$object->container = $this;
+	public function register( $module ) {
+		if ( $module->can_register() ) {
+			if ( property_exists( $module, 'container' ) ) {
+				$module->container = $this;
 			}
 
-			$object->register();
+			$module->register();
 		}
 	}
 
@@ -169,11 +171,12 @@ class Plugin {
 
 	/**
 	 * Initializes Plugin Local
+	 *
+	 * @return void
 	 */
 	public function init_locale() {
-		$locale = apply_filters( 'plugin_locale', get_locale(), 'convert-to-blocks' );
+		$locale = apply_filters( 'plugin_locale', get_locale(), 'convert-to-blocks' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter.
 		load_textdomain( 'convert-to-blocks', WP_LANG_DIR . '/convert-to-blocks/convert-to-blocks-' . $locale . '.mo' );
-		load_plugin_textdomain( 'convert-to-blocks', false, plugin_basename( CONVERT_TO_BLOCKS_PLUGIN ) . '/languages/' );
 	}
 
 	/* Editor Context Helpers */
@@ -209,7 +212,7 @@ class Plugin {
 			}
 		}
 
-		$supports = apply_filters( 'post_type_supports_convert_to_blocks', $supports, $post_type );
+		$supports = apply_filters( 'post_type_supports_convert_to_blocks', $supports, $post_type ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Public filter.
 
 		return $supports;
 	}
@@ -217,19 +220,19 @@ class Plugin {
 	/**
 	 * Checks if the specified post supports Convert to Blocks.
 	 *
-	 * @param int|WP_Post $post The post object or id.
+	 * @param int|\WP_Post $post The post object or id.
 	 * @return bool
 	 */
 	public function post_supports_convert_to_blocks( $post ) {
 		if ( $post instanceof \WP_Post ) {
-			$post_id = $post->post_id;
+			$post_id = $post->ID;
 		} else {
 			$post_id = $post;
 		}
 
 		$post_type = get_post_type( $post_id );
 		$supports  = $this->post_type_supports_convert_to_blocks( $post_type );
-		$supports  = apply_filters( 'post_supports_convert_to_blocks', $supports, $post_id );
+		$supports  = apply_filters( 'post_supports_convert_to_blocks', $supports, $post_id ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Public filter.
 
 		return $supports;
 	}
@@ -271,7 +274,7 @@ class Plugin {
 	/**
 	 * Convert to Blocks is enabled on the following post types by default.
 	 *
-	 * @return array
+	 * @return string[]
 	 */
 	public function get_default_post_types() {
 		return apply_filters( 'convert_to_blocks_default_post_types', CONVERT_TO_BLOCKS_DEFAULT_POST_TYPES );
@@ -338,9 +341,7 @@ class Plugin {
 	 * @return bool
 	 */
 	public function has_classic_param() {
-		// phpcs:disable
-		$classic = sanitize_text_field( isset( $_GET['classic'] ) ? $_GET['classic'] : '' ) ;
-		// phpcs:enable
+		$classic = sanitize_text_field( isset( $_GET['classic'] ) ? wp_unslash( $_GET['classic'] ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only: picks the editor to show.
 		$classic = filter_var( $classic, FILTER_VALIDATE_BOOLEAN );
 
 		return $classic;
@@ -349,7 +350,7 @@ class Plugin {
 	/**
 	 * Returns the current screen object or false if too early to check.
 	 *
-	 * @return bool
+	 * @return \WP_Screen|null|false
 	 */
 	public function get_current_screen() {
 		if ( function_exists( 'get_current_screen' ) ) {
@@ -360,15 +361,13 @@ class Plugin {
 	}
 
 	/**
-	 * Returns the post id of the current admin post
+	 * Returns the post id of the current admin post, or the queried object on a singular front-end page.
 	 *
-	 * @return int
+	 * @return int|\WP_Post|\WP_Post_Type|\WP_Term|\WP_User|false|null
 	 */
 	public function get_current_post() {
 		if ( is_admin() ) {
-			// phpcs:disable
-			return intval( isset( $_GET['post'] ) ? $_GET['post'] : '' );
-			// phpcs:enable
+			return intval( isset( $_GET['post'] ) ? $_GET['post'] : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only: the post being edited.
 		} elseif ( is_singular() ) {
 			return get_queried_object();
 		} else {
@@ -382,7 +381,7 @@ class Plugin {
 	 * @return bool
 	 */
 	public function is_classic_referer() {
-		$referer        = isset( $_SERVER['HTTP_REFERER'] ) ? $_SERVER['HTTP_REFERER'] : '';
+		$referer        = isset( $_SERVER['HTTP_REFERER'] ) ? sanitize_url( wp_unslash( $_SERVER['HTTP_REFERER'] ) ) : '';
 		$referer_params = wp_parse_args( wp_parse_url( $referer, PHP_URL_QUERY ) );
 		$classic        = ! empty( $referer_params['classic'] ) ? $referer_params['classic'] : '';
 		$classic        = filter_var( $classic, FILTER_VALIDATE_BOOLEAN );
@@ -400,7 +399,7 @@ class Plugin {
 			return false;
 		}
 
-		$referer        = $_SERVER['HTTP_REFERER'];
+		$referer        = sanitize_url( wp_unslash( $_SERVER['HTTP_REFERER'] ) );
 		$referer_params = wp_parse_args( wp_parse_url( $referer, PHP_URL_QUERY ) );
 		$classic        = ! empty( $referer_params['classic'] ) ? $referer_params['classic'] : '';
 		$classic        = filter_var( $classic, FILTER_VALIDATE_BOOLEAN );
@@ -431,5 +430,4 @@ class Plugin {
 
 		return $cap;
 	}
-
 }

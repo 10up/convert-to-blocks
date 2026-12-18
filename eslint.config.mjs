@@ -10,21 +10,13 @@ import defaultConfig from '@wordpress/scripts/config/eslint.config.cjs';
 export default [
 	{
 		ignores: [
-			'assets/js/**/vendor/**',
+			'artifacts/**',
 			'build/**',
+			'dist/**',
 			'node_modules/**',
+			'release/**',
 			'vendor/**',
 		],
 	},
 	...defaultConfig,
-	{
-		languageOptions: {
-			globals: {
-				module: 'readonly',
-				process: 'readonly',
-				wp: 'readonly',
-				lodash: 'readonly',
-			},
-		},
-	},
 ];

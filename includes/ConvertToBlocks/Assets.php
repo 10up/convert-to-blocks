@@ -22,30 +22,34 @@ class Assets {
 
 	/**
 	 * Registers the plugin scripts and styles.
+	 *
+	 * @return void
 	 */
 	public function register() {
 		wp_register_script(
 			'convert_to_blocks_editor',
 			plugins_url( 'build/editor.js', CONVERT_TO_BLOCKS_PLUGIN ),
-			[
+			array(
 				'wp-blocks',
 				'wp-element',
 				'wp-data',
 				'lodash',
-			],
+			),
 			CONVERT_TO_BLOCKS_VERSION,
 			true
 		);
 
 		add_action(
 			'enqueue_block_editor_assets',
-			[ $this, 'do_assets' ],
+			array( $this, 'do_assets' ),
 			1000
 		);
 	}
 
 	/**
 	 * Enqueues the plugin scripts and styles.
+	 *
+	 * @return void
 	 */
 	public function do_assets() {
 		wp_enqueue_script( 'convert_to_blocks_editor' );
@@ -69,6 +73,8 @@ class Assets {
 	 * unit testing.
 	 *
 	 * Props: wp-includes/script-loader.php
+	 *
+	 * @return bool
 	 */
 	public function is_block_editor() {
 		global $current_screen;
@@ -78,5 +84,4 @@ class Assets {
 			method_exists( $current_screen, 'is_block_editor' ) &&
 			$current_screen->is_block_editor();
 	}
-
 }
