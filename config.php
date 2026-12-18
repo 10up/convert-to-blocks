@@ -5,6 +5,10 @@
  * @package convert-to-blocks
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 $convert_to_blocks_version = '1.3.4';
 
 if ( file_exists( __DIR__ . '/.commit' ) ) {

@@ -15,6 +15,10 @@
  * @package           convert-to-blocks
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Small wrapper around PHP's define function. The defined constant is
  * ignored if it has already been defined. This allows the
