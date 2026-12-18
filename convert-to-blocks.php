@@ -20,13 +20,13 @@
  * ignored if it has already been defined. This allows the
  * config.local|test.php to override any constant in config.php.
  *
- * @param string $name The constant name
- * @param mixed  $value The constant value
+ * @param string $name The constant name.
+ * @param mixed  $value The constant value.
  * @return void
  */
 function convert_to_blocks_define( $name, $value ) {
 	if ( ! defined( $name ) ) {
-		define( $name, $value );
+		define( $name, $value ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.VariableConstantNameFound -- Callers pass CONVERT_TO_BLOCKS_* names (config.php).
 	}
 }
 
@@ -34,7 +34,7 @@ function convert_to_blocks_define( $name, $value ) {
  * Gets the defined value from the config.php.
  * filters the result based on blog_id, allowing per-site over-riding of a given constant.
  *
- * @param string $name The constant name
+ * @param string $name The constant name.
  * @return mixed the value of the constant.
  */
 function convert_to_blocks_get_setting( $name ) {
@@ -109,7 +109,7 @@ if ( file_exists( __DIR__ . '/vendor/autoload.php' ) ) {
 	 * PSR-4-ish autoloading
 	 */
 	spl_autoload_register(
-		function ( $class ) {
+		function ( $class_name ) {
 				// project-specific namespace prefix.
 				$prefix = 'ConvertToBlocks\\';
 
@@ -119,21 +119,20 @@ if ( file_exists( __DIR__ . '/vendor/autoload.php' ) ) {
 				// does the class use the namespace prefix?
 				$len = strlen( $prefix );
 
-			if ( strncmp( $prefix, $class, $len ) !== 0 ) {
+			if ( strncmp( $prefix, $class_name, $len ) !== 0 ) {
 				return;
 			}
 
-				$relative_class = substr( $class, $len );
+				$relative_class = substr( $class_name, $len );
 
 				$file = $base_dir . str_replace( '\\', '/', $relative_class ) . '.php';
 
 				// if the file exists, require it.
 			if ( file_exists( $file ) ) {
-				require_once $file;
+				require_once $file; // phpcs:ignore WordPressVIPMinimum.Files.IncludingFile.UsingVariable -- A file in includes/ConvertToBlocks/, checked with file_exists() above.
 			}
 		}
 	);
 }
 
-$plugin = \ConvertToBlocks\Plugin::get_instance();
-$plugin->enable();
+\ConvertToBlocks\Plugin::get_instance()->enable();

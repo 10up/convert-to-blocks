@@ -134,26 +134,26 @@ class Plugin {
 	/**
 	 * Helper method to register array of objects
 	 *
-	 * @param array $objects Plugin module objects
+	 * @param array $objects Plugin module objects.
 	 */
 	public function register_objects( $objects ) {
-		foreach ( $objects as $object ) {
-			$this->register( $object );
+		foreach ( $objects as $module ) {
+			$this->register( $module );
 		}
 	}
 
 	/**
 	 * Helper method to register single object
 	 *
-	 * @param mixed $object Plugin module object
+	 * @param mixed $module Plugin module object.
 	 */
-	public function register( $object ) {
-		if ( $object->can_register() ) {
-			if ( property_exists( $object, 'container' ) ) {
-				$object->container = $this;
+	public function register( $module ) {
+		if ( $module->can_register() ) {
+			if ( property_exists( $module, 'container' ) ) {
+				$module->container = $this;
 			}
 
-			$object->register();
+			$module->register();
 		}
 	}
 
@@ -170,7 +170,7 @@ class Plugin {
 	 * Initializes Plugin Local
 	 */
 	public function init_locale() {
-		$locale = apply_filters( 'plugin_locale', get_locale(), 'convert-to-blocks' );
+		$locale = apply_filters( 'plugin_locale', get_locale(), 'convert-to-blocks' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter.
 		load_textdomain( 'convert-to-blocks', WP_LANG_DIR . '/convert-to-blocks/convert-to-blocks-' . $locale . '.mo' );
 		load_plugin_textdomain( 'convert-to-blocks', false, plugin_basename( CONVERT_TO_BLOCKS_PLUGIN ) . '/languages/' );
 	}
@@ -208,7 +208,7 @@ class Plugin {
 			}
 		}
 
-		$supports = apply_filters( 'post_type_supports_convert_to_blocks', $supports, $post_type );
+		$supports = apply_filters( 'post_type_supports_convert_to_blocks', $supports, $post_type ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Public filter.
 
 		return $supports;
 	}
@@ -228,7 +228,7 @@ class Plugin {
 
 		$post_type = get_post_type( $post_id );
 		$supports  = $this->post_type_supports_convert_to_blocks( $post_type );
-		$supports  = apply_filters( 'post_supports_convert_to_blocks', $supports, $post_id );
+		$supports  = apply_filters( 'post_supports_convert_to_blocks', $supports, $post_id ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Public filter.
 
 		return $supports;
 	}

@@ -40,8 +40,8 @@ class ClassicEditorSupport {
 	/**
 	 * Disables the block editor if classic parameter is specified
 	 *
-	 * @param bool    $enabled The enabled state
-	 * @param WP_Post $post The current post
+	 * @param bool    $enabled The enabled state.
+	 * @param WP_Post $post The current post.
 	 * @return bool
 	 */
 	public function enable_block_editor( $enabled, $post ) {

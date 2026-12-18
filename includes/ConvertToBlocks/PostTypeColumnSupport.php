@@ -48,7 +48,7 @@ class PostTypeColumnSupport {
 	/**
 	 * Adds Editor column and updates display order
 	 *
-	 * @param array $columns List of post columns
+	 * @param array $columns List of post columns.
 	 * @return array
 	 */
 	public function update_post_columns( $columns ) {
@@ -87,8 +87,8 @@ class PostTypeColumnSupport {
 	 * Outputs Post Column based on whether the specified post was created
 	 * or updated in CE or block editor.
 	 *
-	 * @param string $column The column name
-	 * @param int    $post_id The current post id
+	 * @param string $column The column name.
+	 * @param int    $post_id The current post id.
 	 * @return void
 	 */
 	public function update_post_column_value( $column, $post_id ) {

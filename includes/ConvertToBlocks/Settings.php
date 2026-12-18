@@ -13,13 +13,6 @@ namespace ConvertToBlocks;
 class Settings {
 
 	/**
-	 * User permissions to manage settings.
-	 *
-	 * @var string
-	 */
-	private $capability = 'manage_options';
-
-	/**
 	 * Settings page slug.
 	 *
 	 * @var string
@@ -109,7 +102,7 @@ class Settings {
 		add_options_page(
 			esc_html__( 'Convert to Blocks', 'convert-to-blocks' ),
 			esc_html__( 'Convert to Blocks', 'convert-to-blocks' ),
-			$this->capability,
+			'manage_options',
 			CONVERT_TO_BLOCKS_SLUG,
 			array( $this, 'settings_page' )
 		);

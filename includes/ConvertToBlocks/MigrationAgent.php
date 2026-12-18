@@ -166,7 +166,7 @@ class MigrationAgent {
 	/**
 	 * Returns the list of post ids that need to be migrated.
 	 *
-	 * @param array $opts Optional opts
+	 * @param array $opts Optional opts.
 	 * @return array
 	 */
 	public function get_posts_to_update( $opts = array() ) {
@@ -194,7 +194,7 @@ class MigrationAgent {
 		);
 
 		if ( ! empty( $opts['catalog'] ) ) {
-			$query_params['tax_query'] = array(
+			$query_params['tax_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- The opt-in --catalog filter of the WP-CLI migration, which needs Block Catalog's term.
 				array(
 					'taxonomy' => BLOCK_CATALOG_TAXONOMY,
 					'field'    => 'slug',
