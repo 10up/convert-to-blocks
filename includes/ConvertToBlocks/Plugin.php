@@ -381,7 +381,7 @@ class Plugin {
 	 * @return bool
 	 */
 	public function is_classic_referer() {
-		$referer        = isset( $_SERVER['HTTP_REFERER'] ) ? $_SERVER['HTTP_REFERER'] : '';
+		$referer        = isset( $_SERVER['HTTP_REFERER'] ) ? sanitize_url( wp_unslash( $_SERVER['HTTP_REFERER'] ) ) : '';
 		$referer_params = wp_parse_args( wp_parse_url( $referer, PHP_URL_QUERY ) );
 		$classic        = ! empty( $referer_params['classic'] ) ? $referer_params['classic'] : '';
 		$classic        = filter_var( $classic, FILTER_VALIDATE_BOOLEAN );
@@ -399,7 +399,7 @@ class Plugin {
 			return false;
 		}
 
-		$referer        = $_SERVER['HTTP_REFERER'];
+		$referer        = sanitize_url( wp_unslash( $_SERVER['HTTP_REFERER'] ) );
 		$referer_params = wp_parse_args( wp_parse_url( $referer, PHP_URL_QUERY ) );
 		$classic        = ! empty( $referer_params['classic'] ) ? $referer_params['classic'] : '';
 		$classic        = filter_var( $classic, FILTER_VALIDATE_BOOLEAN );
