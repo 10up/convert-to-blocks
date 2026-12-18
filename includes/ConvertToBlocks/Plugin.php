@@ -177,7 +177,6 @@ class Plugin {
 	public function init_locale() {
 		$locale = apply_filters( 'plugin_locale', get_locale(), 'convert-to-blocks' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter.
 		load_textdomain( 'convert-to-blocks', WP_LANG_DIR . '/convert-to-blocks/convert-to-blocks-' . $locale . '.mo' );
-		load_plugin_textdomain( 'convert-to-blocks', false, plugin_basename( CONVERT_TO_BLOCKS_PLUGIN ) . '/languages/' );
 	}
 
 	/* Editor Context Helpers */
