@@ -100,15 +100,13 @@ class PostTypeColumnSupport {
 
 		$column_label = $this->get_editor_column_label();
 
-		// phpcs:disable
 		if ( $this->is_block_editor_post( $post_id ) ) {
 			$icon  = $this->get_block_editor_column_icon();
 			$title = __( 'Block Editor', 'convert-to-blocks' );
 		} else {
 			$icon  = $this->get_classic_editor_column_icon();
-			$title = __(  'Classic Editor', 'convert-to-blocks' );
+			$title = __( 'Classic Editor', 'convert-to-blocks' );
 		}
-		// phpcs:enable
 
 		?>
 			<span

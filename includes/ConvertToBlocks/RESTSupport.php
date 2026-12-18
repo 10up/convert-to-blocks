@@ -215,7 +215,6 @@ class RESTSupport {
 	 */
 	public function is_search_context() {
 		return $this->is_rest() &&
-			isset( $_GET['search'] ); // phpcs:disable
+			isset( $_GET['search'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only: whether the REST request is a search.
 	}
-
 }

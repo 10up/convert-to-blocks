@@ -12,9 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $convert_to_blocks_version = '1.3.4';
 
 if ( file_exists( __DIR__ . '/.commit' ) ) {
-	// phpcs:disable
 	$convert_to_blocks_version .= '-' . file_get_contents( __DIR__ . '/.commit' );
-	// phpcs:enable
 }
 
 convert_to_blocks_define( 'CONVERT_TO_BLOCKS_PLUGIN', __DIR__ . '/plugin.php' );

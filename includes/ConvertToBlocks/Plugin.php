@@ -342,9 +342,7 @@ class Plugin {
 	 * @return bool
 	 */
 	public function has_classic_param() {
-		// phpcs:disable
-		$classic = sanitize_text_field( isset( $_GET['classic'] ) ? $_GET['classic'] : '' ) ;
-		// phpcs:enable
+		$classic = sanitize_text_field( isset( $_GET['classic'] ) ? $_GET['classic'] : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only: picks the editor to show.
 		$classic = filter_var( $classic, FILTER_VALIDATE_BOOLEAN );
 
 		return $classic;
@@ -370,9 +368,7 @@ class Plugin {
 	 */
 	public function get_current_post() {
 		if ( is_admin() ) {
-			// phpcs:disable
-			return intval( isset( $_GET['post'] ) ? $_GET['post'] : '' );
-			// phpcs:enable
+			return intval( isset( $_GET['post'] ) ? $_GET['post'] : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only: the post being edited.
 		} elseif ( is_singular() ) {
 			return get_queried_object();
 		} else {
